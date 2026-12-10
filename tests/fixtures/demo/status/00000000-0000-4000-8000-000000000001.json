@@ -1,0 +1,64 @@
+{
+  "session_id": "00000000-0000-4000-8000-000000000001",
+  "session_name": "demo-shop-a1",
+  "prompt_id": "00000000-0000-4000-8000-0000000000a1",
+  "cwd": "/home/dev/projects/demo-shop",
+  "transcript_path": "/home/dev/.agent/transcripts/00000000-0000-4000-8000-000000000001.jsonl",
+  "scratchpad_dir": "/home/dev/.agent/scratch/00000000-0000-4000-8000-000000000001",
+  "version": "9.1.0",
+  "model": {
+    "id": "demo-model-large",
+    "display_name": "Demo Large"
+  },
+  "workspace": {
+    "current_dir": "/home/dev/projects/demo-shop",
+    "project_dir": "/home/dev/projects/demo-shop"
+  },
+  "output_style": {
+    "name": "default"
+  },
+  "effort": {
+    "level": "high"
+  },
+  "thinking": {
+    "enabled": true
+  },
+  "fast_mode": false,
+  "exceeds_200k_tokens": false,
+  "context_window": {
+    "total_input_tokens": 120000,
+    "total_output_tokens": 800,
+    "context_window_size": 1000000,
+    "current_usage": {
+      "input_tokens": 400,
+      "output_tokens": 800,
+      "cache_creation_input_tokens": 1600,
+      "cache_read_input_tokens": 118000
+    },
+    "used_percentage": 12,
+    "remaining_percentage": 88
+  },
+  "cost": {
+    "total_cost_usd": 4.25,
+    "total_duration_ms": 600000,
+    "total_api_duration_ms": 90000,
+    "total_lines_added": 10,
+    "total_lines_removed": 2
+  },
+  "prompt_cache": {
+    "warm": true,
+    "ttl": "1h",
+    "expires_at": 1700003600,
+    "hit_ratio": 0.9
+  },
+  "rate_limits": {
+    "five_hour": {
+      "used_percentage": 35,
+      "resets_at": 1700010000
+    },
+    "seven_day": {
+      "used_percentage": 17,
+      "resets_at": 1700500000
+    }
+  }
+}

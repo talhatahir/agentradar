@@ -1,0 +1,6 @@
+{
+  "model": "demo-model-large",
+  "permissions": {
+    "allow": ["Bash(ls:*)"]
+  }
+}

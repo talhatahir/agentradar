@@ -1,0 +1,4 @@
+{
+  // demo comment
+  "statusLine": {"type": "command", "command": "echo demo"}
+}

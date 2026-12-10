@@ -1,0 +1,21 @@
+[
+  {
+    "pid": "4101",
+    "cwd": "/home/dev/projects/demo-shop",
+    "kind": "interactive",
+    "startedAt": 1700000000000.0,
+    "sessionId": "00000000-0000-4000-8000-000000000001",
+    "name": 12345,
+    "status": null
+  },
+  "not an object",
+  {
+    "pid": -7,
+    "kind": "interactive",
+    "sessionId": "",
+    "name": "demo-shop-b2",
+    "status": "paused",
+    "extraFieldFromTheFuture": {"nested": true}
+  },
+  42
+]

@@ -1,0 +1,10 @@
+{
+  "model": "demo-model-large",
+  "statusLine": {
+    "type": "command",
+    "command": "bash /home/dev/.claude/demo-status.sh"
+  },
+  "permissions": {
+    "allow": ["Bash(ls:*)"]
+  }
+}

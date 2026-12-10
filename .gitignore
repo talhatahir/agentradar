@@ -1,0 +1,10 @@
+# Rust build output
+/target
+
+# Raw captured payloads contain local paths and session names; never commit them unredacted
+/captures/
+
+.DS_Store
+
+# Claude Code local files and agent worktrees
+/.claude/

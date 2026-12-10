@@ -1,0 +1,8 @@
+{
+  "note": "\"statusLine\": {\"type\": \"command\", \"command\": \"decoy\"}",
+  "profiles": {
+    "demo": {
+      "statusLine": {"type": "command", "command": "nested decoy"}
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "note": "copy this: \"statusLine\": {\"type\": \"command\", \"command\": \"decoy\"}",
+  "profiles": {
+    "demo": {
+      "statusLine": {"type": "command", "command": "nested decoy"}
+    }
+  },
+  "statusLine": {"type": "command", "command": "echo demo"}
+}

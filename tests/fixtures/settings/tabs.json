@@ -1,0 +1,7 @@
+{
+	"statusLine": {
+		"command": "/home/dev/bin/demo-status --short",
+		"type": "command"
+	},
+	"theme": "dark"
+}

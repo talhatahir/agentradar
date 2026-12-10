@@ -1,0 +1,23 @@
+{
+  "session_id": "00000000-0000-4000-8000-000000000002",
+  "session_name": "demo-shop-b2",
+  "cwd": "/home/dev/projects/demo-shop",
+  "version": "9.0.4",
+  "model": {
+    "id": "demo-model-small",
+    "display_name": "Demo Small"
+  },
+  "effort": {
+    "level": "medium"
+  },
+  "context_window": {
+    "total_input_tokens": 61000,
+    "total_output_tokens": 500,
+    "context_window_size": 200000,
+    "used_percentage": 30.75,
+    "remaining_percentage": 69.25
+  },
+  "cost": {
+    "total_cost_usd": 0.42
+  }
+}

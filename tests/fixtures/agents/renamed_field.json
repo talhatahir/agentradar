@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 4101,
+    "cwd": "/home/dev/projects/demo-shop",
+    "kind": "interactive",
+    "startedAt": 1700000000000,
+    "sessionId": "00000000-0000-4000-8000-000000000001",
+    "name": "demo-shop-a1",
+    "activity": "busy"
+  },
+  {
+    "pid": 4102,
+    "cwd": "/home/dev/projects/demo-shop",
+    "kind": "interactive",
+    "startedAt": 1700000100000,
+    "sessionId": "00000000-0000-4000-8000-000000000002",
+    "name": "demo-shop-b2",
+    "activity": "idle"
+  }
+]

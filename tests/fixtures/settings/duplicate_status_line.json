@@ -1,0 +1,4 @@
+{
+  "statusLine": {"type": "command", "command": "echo one"},
+  "statusLine": {"type": "command", "command": "echo two"}
+}

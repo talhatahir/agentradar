@@ -1,0 +1,20 @@
+{
+  "session_id": "00000000-0000-4000-8000-000000000004",
+  "version": 9,
+  "model": "demo-model-large",
+  "effort": "high",
+  "thinking": true,
+  "fast_mode": "yes",
+  "output_style": "Explanatory",
+  "context_window": {
+    "total_input_tokens": "90000",
+    "context_window_size": 200000.0,
+    "used_percentage": "45.5"
+  },
+  "cost": {
+    "total_cost_usd": "1.5"
+  },
+  "rate_limits": [
+    {"used_percentage": 35}
+  ]
+}

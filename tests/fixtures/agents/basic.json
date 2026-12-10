@@ -1,0 +1,41 @@
+[
+  {
+    "pid": 4103,
+    "cwd": "/home/dev/projects/demo-docs",
+    "kind": "interactive",
+    "startedAt": 1700000200000,
+    "sessionId": "00000000-0000-4000-8000-000000000003",
+    "name": "demo-docs-c3",
+    "status": "idle"
+  },
+  {
+    "pid": 4101,
+    "cwd": "/home/dev/projects/demo-shop",
+    "kind": "interactive",
+    "startedAt": 1700000000000,
+    "sessionId": "00000000-0000-4000-8000-000000000001",
+    "name": "demo-shop-a1",
+    "status": "busy"
+  },
+  {
+    "pid": 4102,
+    "cwd": "/home/dev/projects/demo-shop",
+    "kind": "interactive",
+    "startedAt": 1700000100000,
+    "sessionId": "00000000-0000-4000-8000-000000000002",
+    "name": "demo-shop-b2",
+    "status": "waiting",
+    "waitingFor": "permission prompt"
+  },
+  {
+    "id": "bg01",
+    "state": "done",
+    "pid": 4104,
+    "cwd": "/home/dev/projects/demo-api",
+    "kind": "background",
+    "startedAt": 1700000300000,
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "name": "demo-api-nightly",
+    "status": "idle"
+  }
+]
