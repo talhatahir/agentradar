@@ -2,6 +2,8 @@
 
 A terminal dashboard for the Claude Code sessions running on your machine. You can see at a glance which sessions are working, which are waiting for you and which have finished. It also shows how much context, quota, memory and CPU each session uses.
 
+**It supports Claude Code only, for now.** Other coding agents may come later.
+
 ## Themes
 
 Press `t`, move through the list to preview, and press `Enter` to keep one.
