@@ -497,6 +497,70 @@ fn merge_takes_quota_from_the_most_recent_payload() {
     assert_eq!(snapshot.quota.and_then(|q| q.captured_at), Some(300));
 }
 
+fn quota_usage(
+    session: &str,
+    captured_at: u64,
+    five_hour: Option<(f64, u64)>,
+    seven_day: Option<(f64, u64)>,
+) -> Usage {
+    let window = |(used_pct, resets_at): (f64, u64)| Window {
+        used_pct,
+        resets_at: Some(resets_at),
+    };
+    Usage {
+        session_id: Some(session.to_string()),
+        captured_at: Some(captured_at),
+        quota: Some(Quota {
+            five_hour: five_hour.map(window),
+            seven_day: seven_day.map(window),
+            captured_at: Some(captured_at),
+        }),
+        ..Usage::default()
+    }
+}
+
+fn merged_quota(usages: Vec<Usage>) -> Quota {
+    let usage: HashMap<String, Usage> = usages
+        .into_iter()
+        .map(|u| (u.session_id.clone().unwrap(), u))
+        .collect();
+    merge(&[], &usage, &HashMap::new(), &HashMap::new())
+        .quota
+        .expect("a quota")
+}
+
+#[test]
+fn a_newer_payload_without_the_five_hour_window_does_not_hide_it() {
+    let quota = merged_quota(vec![
+        quota_usage("both", 100, Some((12.0, 5_000)), Some((30.0, 90_000))),
+        quota_usage("weekly-only", 200, None, Some((30.0, 90_000))),
+    ]);
+    assert_eq!(quota.five_hour.map(|w| w.used_pct), Some(12.0));
+    assert_eq!(quota.seven_day.map(|w| w.used_pct), Some(30.0));
+    assert_eq!(quota.captured_at, Some(200));
+}
+
+#[test]
+fn a_stale_lower_figure_saved_later_loses_to_the_higher_one() {
+    // An idle session re-saves the figure from its last request, days old.
+    let quota = merged_quota(vec![
+        quota_usage("active", 100, None, Some((33.0, 90_000))),
+        quota_usage("idle", 300, None, Some((7.0, 90_000))),
+    ]);
+    assert_eq!(quota.seven_day.map(|w| w.used_pct), Some(33.0));
+}
+
+#[test]
+fn a_newer_window_wins_over_an_old_one_with_more_use() {
+    let quota = merged_quota(vec![
+        quota_usage("before-reset", 300, Some((80.0, 5_000)), None),
+        quota_usage("after-reset", 100, Some((3.0, 23_000)), None),
+    ]);
+    let five_hour = quota.five_hour.unwrap();
+    assert_eq!(five_hour.used_pct, 3.0);
+    assert_eq!(five_hour.resets_at, Some(23_000));
+}
+
 #[test]
 fn merge_keeps_rows_that_cannot_be_joined() {
     let report = agents::parse(&fixture("agents/wrong_types.json")).unwrap();

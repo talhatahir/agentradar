@@ -1,9 +1,10 @@
 //! Join the sources into one snapshot.
 
+use std::cmp::Ordering;
 use std::collections::HashMap;
 
 use crate::model::{
-    AgentEntry, ChildProc, Port, ProcInfo, Quota, Session, Snapshot, Status, Usage,
+    AgentEntry, ChildProc, Port, ProcInfo, Quota, Session, Snapshot, Status, Usage, Window,
 };
 
 /// Build the snapshot the front ends show.
@@ -62,12 +63,43 @@ pub fn merge(
     }
 }
 
-/// Quota is account-wide, so the most recently captured payload wins, even
-/// when it belongs to a session that has since ended.
+/// Quota is account-wide, so every session's payload counts, even one that
+/// has since ended. Each window is picked on its own: many payloads carry
+/// the weekly window without the five-hour one, and that must not hide a
+/// five-hour figure another session knows.
+///
+/// Idle sessions keep saving the figures from their last request, so the
+/// newest save is not the newest figure. Within one window (one reset time)
+/// use only goes up, so the latest reset time wins, then the highest use.
+/// Without a reset time, the most recent capture wins.
 fn freshest_quota<'a>(usage: impl Iterator<Item = &'a Usage>) -> Option<Quota> {
-    usage
-        .filter_map(|u| u.quota)
-        .max_by_key(|quota| quota.captured_at)
+    let quotas: Vec<Quota> = usage.filter_map(|u| u.quota).collect();
+    let pick = |window: fn(&Quota) -> Option<Window>| {
+        quotas
+            .iter()
+            .filter_map(|quota| Some((window(quota)?, quota.captured_at)))
+            .max_by(|a, b| newer_window(*a, *b))
+            .map(|(found, _)| found)
+    };
+    let quota = Quota {
+        five_hour: pick(|q| q.five_hour),
+        seven_day: pick(|q| q.seven_day),
+        captured_at: quotas.iter().filter_map(|q| q.captured_at).max(),
+    };
+    (!quota.is_empty()).then_some(quota)
+}
+
+/// Orders two sightings of a window, each with when it was captured, so
+/// that the more current figure is greater.
+fn newer_window(a: (Window, Option<u64>), b: (Window, Option<u64>)) -> Ordering {
+    let ((a, a_at), (b, b_at)) = (a, b);
+    a.resets_at.cmp(&b.resets_at).then_with(|| {
+        if a.resets_at.is_some() {
+            a.used_pct.total_cmp(&b.used_pct).then(a_at.cmp(&b_at))
+        } else {
+            a_at.cmp(&b_at).then(a.used_pct.total_cmp(&b.used_pct))
+        }
+    })
 }
 
 /// Add the slower local facts to a merged snapshot: descendant processes by
